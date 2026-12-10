@@ -7,6 +7,17 @@ using OHM.Infrastructure.Repositories;
 using OHM.Infrastructure.AI;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Allow the React development frontend to communicate with the API.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ReactFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 // Configure communication with the Python AI engine.
 builder.Services.AddHttpClient<IAnomalyDetectionClient, AnomalyDetectionClient>(
     client =>
@@ -41,6 +52,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+// Enable CORS for the React frontend.
+app.UseCors("ReactFrontend");
 
 // Enable API documentation in development.
 if (app.Environment.IsDevelopment())

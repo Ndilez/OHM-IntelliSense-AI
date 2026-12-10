@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/OHM.API/OHM.API.csproj" />
+    <Project Path="backend/OHM.Application/OHM.Application.csproj" />
+    <Project Path="backend/OHM.Domain/OHM.Domain.csproj" />
+    <Project Path="backend/OHM.Infrastructure/OHM.Infrastructure.csproj" />
+  </Folder>
+</Solution>
